@@ -6,6 +6,11 @@ decoder and live client for the **LORAX** BLE protocol that newer Puffco firmwar
 (New Proxy / Peak Pro) speaks. The README is the quick tour; these pages hold the
 detail I didn't want to bury it in.
 
+The protocol documented here also drives a live browser app —
+**[Peak Pro Control](https://magikh0e.github.io/puffco-peak-control/)**
+([repo](https://github.com/magikh0e/puffco-peak-control)) — a Web Bluetooth
+controller for a Peak Pro you own, with a `?demo` mode that needs no device.
+
 I worked this out from a device I own and my own captures so my own software can
 talk to it — the interoperability case, walked through end to end in the write-up:
 **[Reverse-Engineering a Bluetooth LE Protocol from Android](https://magikh0e.pl/pubHardwareHacking/reversing-bluetooth-le-android.html)**.
