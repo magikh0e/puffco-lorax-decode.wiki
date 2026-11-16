@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/magikh0e/puffco-lorax-decode/mark.svg" width="88" alt="Peak Pro Control mark">
+</p>
+
 # Puffco LORAX, documented
 
 This wiki is the longer-form reference behind
