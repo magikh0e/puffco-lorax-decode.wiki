@@ -28,8 +28,9 @@ The app never sends `9` / boost over this path.
 | stop cycle | `/p/app/mc = 8` → `/p/app/mc = 2` | **verified** |
 | +temp | `/p/app/tmpo = <delta C>` (float32) | **verified** |
 | +time | `/p/app/timo = <seconds>` (float32) | **verified** |
+| lantern on (mood light) | `/p/app/ltrn/colr = <8-byte color>` → `/p/app/ltrn/cmd = 1` → `/p/app/ltrn/time = 7200` | **verified** |
+| lantern off | `/p/app/ltrn/cmd = 0` | **verified** |
 | power off | `/p/app/ltrn/cmd = 0` → `/p/app/mc = 0` | from app |
-| lantern on | `/p/app/ltrn/cmd = 1` → `/p/app/ltrn/time = 7200` | from app |
 
 `/p/app/hcs` picks the cycle before you start: `-1` for an on-the-fly temp cycle,
 `0..3` for a saved profile.
@@ -50,16 +51,18 @@ LED color writes (`/p/app/led/*`, `/p/app/ltrn/colr`) are 8 bytes:
 r, g, b, 0, lumaAnim, 0, 0, 0
 ```
 
-Byte 3 is `1` for an animation table or `255` for none. `lumaAnim` is the
-animation: PRESERVE 0 / STEADY 1 / BREATHING 5 / RISING 6 / CIRCLING 7.
+Byte 3 selects the color source — `0` a plain RGB color (hardware-confirmed for
+the lantern), `1` an animation table, `255` none. `lumaAnim` is the animation:
+PRESERVE 0 / STEADY 1 / BREATHING 5 / RISING 6 / CIRCLING 7.
 
 ## Still from the app, not yet round-tripped
 
-Lantern, profile edits, stealth (`/u/app/ui/stlm`), ready-mode (`/u/app/rdym/hc`)
-and brightness (`/u/app/ui/lbrt`) writes are mapped from the app but haven't been
-confirmed on hardware yet. The async **event channel** (`43312cd1-…`) — the app
-subscribes with `fileWatch` (`0x23`) and acks with `ackEvents` (`0x03`) — isn't
-decoded past the subscribe/ack handshake either.
+Profile edits, stealth (`/u/app/ui/stlm`), ready-mode (`/u/app/rdym/hc`),
+brightness (`/u/app/ui/lbrt`) and device power off (`ltrn/cmd = 0` then
+`mc = 0`) are mapped from the app but haven't been confirmed on hardware yet. The
+async **event channel** (`43312cd1-…`) — the app subscribes with `fileWatch`
+(`0x23`) and acks with `ackEvents` (`0x03`) — isn't decoded past the subscribe/ack
+handshake either.
 
 > Interop isn't endorsement. A reimplemented client isn't blessed by the vendor and
 > can drive hardware past safe limits — clamp and sanity-check anything that moves a
