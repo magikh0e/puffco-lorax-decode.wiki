@@ -7,7 +7,7 @@ decoder and live client for the **LORAX** BLE protocol that newer Puffco firmwar
 detail I didn't want to bury it in.
 
 The protocol documented here also drives a live browser app —
-**[Peak Pro Control](https://magikh0e.github.io/puffco-peak-control/)**
+**[Peak Pro Control](https://puffco.magikh0e.com/)**
 ([repo](https://github.com/magikh0e/puffco-peak-control)) — a Web Bluetooth
 controller for a Peak Pro you own, with a `?demo` mode that needs no device.
 
